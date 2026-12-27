@@ -1,9 +1,77 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>منصة الأستاذ أحمد عاطف - شريط التحميل</title>
+
+    <!-- ===== بداية إعدادات الأيقونات ===== -->
+
+    <!-- أيقونة تبويب المتصفح 32x32 -->
+    <link rel="icon" type="image/png" sizes="32x32"
+          href="https://drive.google.com/thumbnail?id=1g3l5p_3jvCjK-hUhwCgC18wk50HZY2Tp&sz=w32">
+
+    <link rel="shortcut icon"
+          href="https://drive.google.com/thumbnail?id=1g3l5p_3jvCjK-hUhwCgC18wk50HZY2Tp&sz=w32">
+
+    <!-- أيقونة الشاشة الرئيسية للآيفون -->
+    <link rel="apple-touch-icon" sizes="180x180"
+          href="https://drive.google.com/thumbnail?id=1CGpGTgdHGRm69FuaXfK2Fw_S8qZQwDq0&sz=w180">
+
+    <!-- إعدادات تشغيل التطبيق المستقل -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="منصة أحمد عاطف">
+    <meta name="application-name" content="منصة أحمد عاطف">
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- Manifest مدمج داخل الصفحة -->
+    <script>
+        const appURL = window.location.origin + window.location.pathname;
+
+        const manifestData = {
+            "id": appURL,
+            "name": "منصة الأستاذ أحمد عاطف فودة",
+            "short_name": "أحمد عاطف",
+            "description": "منصة تعليم البرمجة والذكاء الاصطناعي",
+            "lang": "ar",
+            "dir": "rtl",
+            "start_url": appURL,
+            "scope": new URL("./", appURL).href,
+            "display": "standalone",
+            "background_color": "#ffffff",
+            "theme_color": "#ffffff",
+            "icons": [
+                {
+                    "src": "https://drive.google.com/thumbnail?id=1CGpGTgdHGRm69FuaXfK2Fw_S8qZQwDq0&sz=w192",
+                    "sizes": "192x192",
+                    "type": "image/png",
+                    "purpose": "any"
+                },
+                {
+                    "src": "https://drive.google.com/thumbnail?id=1CGpGTgdHGRm69FuaXfK2Fw_S8qZQwDq0&sz=w512",
+                    "sizes": "512x512",
+                    "type": "image/png",
+                    "purpose": "any"
+                }
+            ]
+        };
+
+        const manifestLink = document.createElement("link");
+
+        manifestLink.rel = "manifest";
+
+        manifestLink.href =
+            "data:application/manifest+json;charset=utf-8," +
+            encodeURIComponent(JSON.stringify(manifestData));
+
+        document.head.appendChild(manifestLink);
+    </script>
+
+    <!-- ===== نهاية إعدادات الأيقونات ===== -->
+
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
@@ -15,15 +83,15 @@
 <body class="bg-white h-screen flex justify-center items-center overflow-hidden m-0 p-0">
 
     <div class="relative bg-white border border-slate-100 shadow-2xl p-8 rounded-3xl text-center w-11/12 max-w-md text-slate-800">
-        
+
         <!-- Soft background glow effect -->
         <div class="absolute -top-12 left-1/2 transform -translate-x-1/2 w-32 h-32 bg-blue-100/60 rounded-full blur-2xl"></div>
 
         <div class="relative mb-6 flex justify-center">
             <div class="w-28 h-28 rounded-2xl p-2 bg-gradient-to-tr from-blue-600 to-cyan-500 shadow-xl flex items-center justify-center animate-pulse">
-                <img src="https://i.postimg.cc/JhFWqtKr/icon-1.png" 
-                     onerror="this.src='https://placehold.co/150x150/004080/ffffff?text=AT+Academy'" 
-                     alt="AT Academy Logo" 
+                <img src="https://i.postimg.cc/JhFWqtKr/icon-1.png"
+                     onerror="this.src='https://placehold.co/150x150/004080/ffffff?text=AT+Academy'"
+                     alt="AT Academy Logo"
                      class="w-full h-full object-cover rounded-xl bg-white">
             </div>
         </div>
