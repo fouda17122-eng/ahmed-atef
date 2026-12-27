@@ -1,28 +1,250 @@
 
-{
-  "id": "./",
-  "name": "منصة الأستاذ أحمد عاطف فودة",
-  "short_name": "أحمد عاطف",
-  "description": "منصة تعليم البرمجة والذكاء الاصطناعي",
-  "lang": "ar",
-  "dir": "rtl",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
-  "icons": [
-    {
-      "src": "./app-icon-white-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./app-icon-white-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    }
-  ]
-}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>منصة الأستاذ أحمد عاطف فودة</title>
+
+    <!-- أيقونة تبويب المتصفح -->
+    <link rel="icon" type="image/png" sizes="32x32"
+          href="./favicon-white-32.png">
+
+    <link rel="shortcut icon"
+          href="./favicon-white-32.png">
+
+    <!-- أيقونات الشاشة الرئيسية -->
+    <link rel="apple-touch-icon" sizes="180x180"
+          href="./app-icon-white-180.png">
+
+    <link rel="apple-touch-icon" sizes="512x512"
+          href="./app-icon-white-512.png">
+
+    <!-- إعدادات التطبيق المستقل -->
+    <link rel="manifest" href="./manifest.json">
+
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="أحمد عاطف">
+    <meta name="application-name" content="منصة أحمد عاطف">
+    <meta name="theme-color" content="#ffffff">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-white min-h-screen flex justify-center items-center overflow-y-auto m-0 p-4">
+
+    <div class="relative bg-white border border-slate-100 shadow-2xl p-8 rounded-3xl text-center w-full max-w-md text-slate-800">
+
+        <div class="absolute -top-12 left-1/2 transform -translate-x-1/2 w-32 h-32 bg-blue-100/60 rounded-full blur-2xl"></div>
+
+        <div class="relative mb-6 flex justify-center">
+
+            <div class="w-28 h-28 rounded-2xl p-2 bg-gradient-to-tr from-blue-600 to-cyan-500 shadow-xl flex items-center justify-center animate-pulse">
+
+                <img src="./app-icon-white-512.png"
+                     alt="AT Academy Logo"
+                     class="w-full h-full object-contain rounded-xl bg-white">
+
+            </div>
+        </div>
+
+        <h1 id="loaderTitle"
+            class="text-xl font-bold mb-2 tracking-wide text-blue-900 leading-relaxed">
+            جاري الدخول لمنصة الأستاذ أحمد عاطف
+        </h1>
+
+        <p id="loaderDescription" class="text-slate-500 text-sm mb-6">
+            جاري تهيئة النظام والموارد...
+        </p>
+
+        <div class="w-full bg-slate-100 rounded-full h-4 p-0.5 overflow-hidden border border-slate-200 shadow-inner mb-4">
+
+            <div id="progressBar"
+                 class="h-full bg-gradient-to-r from-blue-600 to-cyan-500 rounded-full transition-all duration-75 ease-linear"
+                 style="width: 10%;">
+            </div>
+
+        </div>
+
+        <div class="flex justify-between items-center text-sm font-semibold px-1">
+
+            <span class="text-slate-500">التقدم</span>
+
+            <span id="counterText" class="text-blue-600 text-lg font-bold">
+                10%
+            </span>
+
+        </div>
+
+        <!-- أزرار الدخول والتثبيت -->
+
+        <div id="launcherActions" class="hidden mt-6 space-y-3">
+
+            <a id="enterPlatform"
+               href="https://script.google.com/macros/s/AKfycby0du6vDHxHfjJknu3xwlyHPew81Rg40cNPVxhBpvS4Yi-ZzsXUd3NdkT_Ju5C1ijT4Yw/exec"
+               class="block rounded-xl bg-blue-700 text-white py-3 px-4 font-bold hover:bg-blue-800">
+
+                دخول المنصة
+
+            </a>
+
+            <button id="installPlatform"
+                    type="button"
+                    class="hidden w-full rounded-xl border border-blue-200 bg-blue-50 py-3 px-4 text-blue-900 font-bold">
+
+                تثبيت المنصة على الجهاز
+
+            </button>
+
+            <p id="installHint"
+               class="text-sm text-slate-500 leading-relaxed">
+
+                لإضافة المنصة إلى الشاشة الرئيسية، اختر إضافة إلى الشاشة الرئيسية أو تثبيت التطبيق من قائمة المتصفح.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        let pendingInstall = null;
+
+        window.addEventListener('beforeinstallprompt', function(event) {
+
+            event.preventDefault();
+
+            pendingInstall = event;
+
+            document.getElementById('installPlatform')
+                .classList.remove('hidden');
+
+        });
+
+        document.getElementById('installPlatform')
+            .addEventListener('click', async function() {
+
+                if (!pendingInstall) return;
+
+                const promptEvent = pendingInstall;
+
+                pendingInstall = null;
+
+                this.classList.add('hidden');
+
+                try {
+                    await promptEvent.prompt();
+                    await promptEvent.userChoice;
+                } catch (error) {
+                    console.warn(error);
+                }
+
+            });
+
+        window.addEventListener('appinstalled', function() {
+
+            pendingInstall = null;
+
+            document.getElementById('installPlatform')
+                .classList.add('hidden');
+
+            document.getElementById('installHint').textContent =
+                'تم تثبيت المنصة على جهازك بنجاح.';
+
+        });
+
+        function startLoader() {
+
+            const progressBar = document.getElementById('progressBar');
+
+            const counterText = document.getElementById('counterText');
+
+            const standalone =
+                window.matchMedia('(display-mode: standalone)').matches ||
+                window.navigator.standalone === true;
+
+            let currentProgress = 10;
+
+            const targetProgress = 100;
+
+            const duration = 3000;
+
+            const intervalTime = 30;
+
+            const totalSteps = duration / intervalTime;
+
+            const increment =
+                (targetProgress - currentProgress) / totalSteps;
+
+            if (window.loaderTimer) {
+
+                clearInterval(window.loaderTimer);
+
+            }
+
+            window.loaderTimer = setInterval(() => {
+
+                currentProgress += increment;
+
+                if (currentProgress >= targetProgress) {
+
+                    currentProgress = targetProgress;
+
+                    clearInterval(window.loaderTimer);
+
+                    document.getElementById('loaderTitle').textContent =
+                        'المنصة جاهزة للدخول';
+
+                    document.getElementById('loaderDescription').textContent =
+                        'يمكنك فتح المنصة أو تثبيتها على جهازك.';
+
+                    document.getElementById('launcherActions')
+                        .classList.remove('hidden');
+
+                    if (standalone) {
+
+                        document.getElementById('installPlatform')
+                            .classList.add('hidden');
+
+                        document.getElementById('installHint')
+                            .classList.add('hidden');
+
+                        setTimeout(() => {
+
+                            window.location.href =
+                                document.getElementById('enterPlatform').href;
+
+                        }, 300);
+
+                    }
+
+                }
+
+                const rounded = Math.round(currentProgress);
+
+                progressBar.style.width = rounded + '%';
+
+                counterText.textContent = rounded + '%';
+
+            }, intervalTime);
+
+        }
+
+        window.onload = startLoader;
+
+    </script>
+
+</body>
+</html>
