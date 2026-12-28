@@ -6,22 +6,13 @@
 
     <title>منصة الأستاذ أحمد عاطف فودة</title>
 
-    <!-- أيقونة تبويب المتصفح -->
-    <link rel="icon" type="image/png" sizes="32x32"
-          href="./favicon-white-32.png">
-
-    <link rel="shortcut icon"
-          href="./favicon-white-32.png">
-
-    <!-- أيقونات الشاشة الرئيسية -->
-    <link rel="apple-touch-icon" sizes="180x180"
-          href="./app-icon-white-180.png">
-
-    <link rel="apple-touch-icon" sizes="512x512"
-          href="./app-icon-white-512.png">
-
-    <!-- إعدادات التطبيق المستقل -->
-    <link rel="manifest" href="./manifest.json">
+    <!-- Chrome tab, Android launcher and iOS using the same three real PNGs. -->
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-white-32.png?v=5">
+    <link rel="icon" type="image/png" sizes="192x192" href="./app-icon-white-192.png?v=5">
+    <link rel="icon" type="image/png" sizes="512x512" href="./app-icon-white-512.png?v=5">
+    <link rel="shortcut icon" href="./favicon-white-32.png?v=5">
+    <link rel="apple-touch-icon" sizes="512x512" href="./app-icon-white-512.png?v=5">
+    <link rel="manifest" href="./manifest.json?v=5">
 
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -56,7 +47,7 @@
 
             <div class="w-28 h-28 rounded-2xl p-2 bg-gradient-to-tr from-blue-600 to-cyan-500 shadow-xl flex items-center justify-center animate-pulse">
 
-                <img src="./app-icon-white-512.png"
+                <img src="./app-icon-white-512.png?v=5"
                      alt="AT Academy Logo"
                      class="w-full h-full object-contain rounded-xl bg-white">
 
@@ -114,7 +105,7 @@
             <p id="installHint"
                class="text-sm text-slate-500 leading-relaxed">
 
-                لإضافة المنصة للشاشة الرئيسية على Android: افتح هذه الصفحة في Chrome، ثم اختر تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية من القائمة.
+                لتثبيت أيقونة المنصة على Android، ابقَ في هذه الصفحة على Chrome واضغط تثبيت المنصة قبل الدخول.
 
             </p>
 
@@ -134,7 +125,7 @@
         let installed = standalone;
 
         const manualInstallHelp =
-            'في Android: افتح الصفحة في Google Chrome (ليس داخل WhatsApp)، ثم اضغط ⋮ واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». ' +
+            'في Android: افتح هذه الصفحة في Google Chrome (ليس داخل WhatsApp)، واضغط عليها وانتظر 30 ثانية. ثم اختر «تثبيت التطبيق» من القائمة ⋮ أو اضغط زر التثبيت مجدداً. لا تثبّت من صفحة script.google.com. ' +
             'إذا كنت تستخدم iPhone، افتحها في Safari واضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية».';
 
         // Capture the Android Chrome install event before the loader completes.
@@ -181,7 +172,7 @@
 
         // Register a same-origin worker on the real GitHub Pages website.
         if ('serviceWorker' in navigator && window.isSecureContext) {
-            navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function (error) {
+            navigator.serviceWorker.register('./sw.js?v=5', { scope: './', updateViaCache: 'none' }).catch(function (error) {
                 console.warn('Service Worker registration failed:', error);
             });
         }
@@ -224,7 +215,8 @@
         }
 
         if (document.readyState === 'complete') startLoader();
-        else window.addEventListener('load', startLoader, { once: true });
+        else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startLoader, { once: true });
+        else startLoader();
     </script>
 
 </body>
